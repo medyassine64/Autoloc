@@ -1,0 +1,24 @@
+<h1>Gestion des clients</h1>
+
+@if (erreur()) {
+  <p style="color: red">{{ erreur() }}</p>
+}
+
+<form (ngSubmit)="ajouter()">
+  <input name="nom" [(ngModel)]="nouveau.nom" placeholder="Nom" required>
+  <input name="prenom" [(ngModel)]="nouveau.prenom" placeholder="Prénom">
+  <input name="email" [(ngModel)]="nouveau.email" placeholder="Email">
+  <button type="submit">Ajouter</button>
+</form>
+
+<table border="1" cellpadding="6">
+  <tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Email</th><th></th></tr>
+  @for (c of clients(); track c.id) {
+    <tr>
+      <td>{{ c.id }}</td><td>{{ c.nom }}</td><td>{{ c.prenom }}</td><td>{{ c.email }}</td>
+      <td><button (click)="supprimer(c.id)">Supprimer</button></td>
+    </tr>
+  } @empty {
+    <tr><td colspan="5">Aucun client</td></tr>
+  }
+</table>

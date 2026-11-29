@@ -9,9 +9,16 @@ import tn.esprit.yassinejouini4IET.Service.IClientService;
 
 import java.util.List;
 
+
+
+
+
+
 @RestController
 @RequestMapping("/clients")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
+
 public class ClientController {
 
     private final IClientService clientService;
