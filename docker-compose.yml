@@ -16,7 +16,7 @@ services:
       retries: 10
 
   backend:
-    image: TONPSEUDO/yassinejouini-backend:latest
+    image: yassine29091/yassinejouini-backend:latest
     build: .
     container_name: backend
     environment:
@@ -32,7 +32,7 @@ services:
       - app-net
 
   frontend:
-    image: TONPSEUDO/yassinejouini-frontend:latest
+    image: yassine29091/yassinejouini-frontend:latest
     build: ./frontend
     container_name: frontend
     ports:
