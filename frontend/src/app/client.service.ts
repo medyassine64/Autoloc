@@ -9,7 +9,7 @@ export interface Client {
 }
 
 // Adresse du backend vue depuis le NAVIGATEUR
-export const API_URL = 'http://IP_VM:8089/clients';
+export const API_URL = 'http://localhost:8089/api/clients';
 
 @Injectable({ providedIn: 'root' })
 export class ClientService {
