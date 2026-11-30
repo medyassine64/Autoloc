@@ -1,24 +1,87 @@
-<h1>Gestion des clients</h1>
+<header class="entete">
+  <div class="entete-contenu">
+    <div class="logo">
+      <span class="logo-icone">🚗</span>
+      <div>
+        <h1>Autoloc</h1>
+        <p>Gestion des clients</p>
+      </div>
+    </div>
+    <div class="compteur">
+      <span class="compteur-valeur">{{ clients().length }}</span>
+      <span class="compteur-label">client(s)</span>
+    </div>
+  </div>
+</header>
 
-@if (erreur()) {
-  <p style="color: red">{{ erreur() }}</p>
-}
-
-<form (ngSubmit)="ajouter()">
-  <input name="nom" [(ngModel)]="nouveau.nom" placeholder="Nom" required>
-  <input name="prenom" [(ngModel)]="nouveau.prenom" placeholder="Prénom">
-  <input name="email" [(ngModel)]="nouveau.email" placeholder="Email">
-  <button type="submit">Ajouter</button>
-</form>
-
-<table border="1" cellpadding="6">
-  <tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Email</th><th></th></tr>
-  @for (c of clients(); track c.id) {
-    <tr>
-      <td>{{ c.id }}</td><td>{{ c.nom }}</td><td>{{ c.prenom }}</td><td>{{ c.email }}</td>
-      <td><button (click)="supprimer(c.id)">Supprimer</button></td>
-    </tr>
-  } @empty {
-    <tr><td colspan="5">Aucun client</td></tr>
+<main class="contenu">
+  @if (message(); as m) {
+    <div class="alerte" [class.alerte-succes]="m.type === 'succes'" [class.alerte-erreur]="m.type === 'erreur'">
+      {{ m.texte }}
+    </div>
   }
-</table>
+
+  <section class="carte">
+    <h2>Ajouter un client</h2>
+    <form class="formulaire" (ngSubmit)="ajouter()">
+      <div class="champ">
+        <label for="nom">Nom *</label>
+        <input id="nom" name="nom" [(ngModel)]="nouveau.nom" placeholder="Ex : Jouini">
+      </div>
+      <div class="champ">
+        <label for="prenom">Prénom</label>
+        <input id="prenom" name="prenom" [(ngModel)]="nouveau.prenom" placeholder="Ex : Yassine">
+      </div>
+      <div class="champ">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" [(ngModel)]="nouveau.email" placeholder="Ex : yassine@mail.com">
+      </div>
+      <button type="submit" class="bouton-principal">+ Ajouter</button>
+    </form>
+  </section>
+
+  <section class="carte">
+    <div class="carte-entete">
+      <h2>Liste des clients</h2>
+      <input class="recherche" placeholder="🔍 Rechercher..."
+             [ngModel]="recherche()" (ngModelChange)="recherche.set($event)">
+    </div>
+
+    @if (chargement()) {
+      <p class="vide">Chargement...</p>
+    } @else {
+      <table class="tableau">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Email</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of clientsFiltres(); track c.id) {
+            <tr>
+              <td>
+                <div class="client">
+                  <span class="avatar">{{ initiales(c) }}</span>
+                  <div>
+                    <div class="client-nom">{{ c.prenom }} {{ c.nom }}</div>
+                    <div class="client-id">#{{ c.id }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>{{ c.email }}</td>
+              <td class="col-action">
+                <button class="bouton-supprimer" (click)="supprimer(c)">Supprimer</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3" class="vide">Aucun client pour le moment.</td></tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>
+
+<footer class="pied">Autoloc · Spring Boot + Angular + MySQL · Déployé avec Docker & Jenkins</footer>
