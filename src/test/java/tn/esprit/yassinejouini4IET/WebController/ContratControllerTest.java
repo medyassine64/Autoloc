@@ -1,4 +1,4 @@
-package tn.esprit.yassinejouini4IET.Controller;
+package tn.esprit.yassinejouini4IET.WebController;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

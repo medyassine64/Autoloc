@@ -1,6 +1,7 @@
 package tn.esprit.yassinejouini4IET.Service.Impls;
 
 import lombok.RequiredArgsConstructor;
+import tn.esprit.yassinejouini4IET.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import tn.esprit.yassinejouini4IET.Domain.Client;
 import tn.esprit.yassinejouini4IET.Repository.ClientRepository;
@@ -37,13 +38,13 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public Client getClientById(Long id) {
         return clientRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Client introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Client introuvable avec l'id : " + id));
     }
 
     @Override
     public Client getClientByEmail(String email) {
         return clientRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Client introuvable avec l'email : " + email));
+                .orElseThrow(() -> new ResourceNotFoundException("Client introuvable avec l'email : " + email));
     }
 
     @Override
@@ -59,7 +60,7 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public void deleteClient(Long id) {
         if (!clientRepository.existsById(id)) {
-            throw new RuntimeException("Client introuvable avec l'id : " + id);
+            throw new ResourceNotFoundException("Client introuvable avec l'id : " + id);
         }
         clientRepository.deleteById(id);
     }

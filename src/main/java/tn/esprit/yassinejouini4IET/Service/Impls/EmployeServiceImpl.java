@@ -1,6 +1,7 @@
 package tn.esprit.yassinejouini4IET.Service.Impls;
 
 import lombok.RequiredArgsConstructor;
+import tn.esprit.yassinejouini4IET.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import tn.esprit.yassinejouini4IET.Domain.Agence;
 import tn.esprit.yassinejouini4IET.Domain.Employe;
@@ -38,7 +39,7 @@ public class EmployeServiceImpl implements IEmployeService {
     @Override
     public Employe getEmployeById(Long id) {
         return employeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Employé introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Employé introuvable avec l'id : " + id));
     }
 
     @Override
@@ -65,7 +66,7 @@ public class EmployeServiceImpl implements IEmployeService {
     public Employe affecterEmployeAAgence(Long idEmploye, Long idAgence) {
         Employe employe = getEmployeById(idEmploye);
         Agence agence = agenceRepository.findById(idAgence)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable avec l'id : " + idAgence));
+                .orElseThrow(() -> new ResourceNotFoundException("Agence introuvable avec l'id : " + idAgence));
         employe.setAgence(agence);
         return employeRepository.save(employe);
     }
@@ -73,7 +74,7 @@ public class EmployeServiceImpl implements IEmployeService {
     @Override
     public void deleteEmploye(Long id) {
         if (!employeRepository.existsById(id)) {
-            throw new RuntimeException("Employé introuvable avec l'id : " + id);
+            throw new ResourceNotFoundException("Employé introuvable avec l'id : " + id);
         }
         employeRepository.deleteById(id);
     }

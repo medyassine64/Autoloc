@@ -1,4 +1,4 @@
-package tn.esprit.yassinejouini4IET.Controller;
+package tn.esprit.yassinejouini4IET.WebController;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;

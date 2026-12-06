@@ -1,6 +1,7 @@
 package tn.esprit.yassinejouini4IET.Service.Impls;
 
 import lombok.RequiredArgsConstructor;
+import tn.esprit.yassinejouini4IET.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import tn.esprit.yassinejouini4IET.Domain.Contrat;
 import tn.esprit.yassinejouini4IET.Repository.ContratRepository;
@@ -38,7 +39,7 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public Contrat getContratById(Long id) {
         return contratRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Contrat introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Contrat introuvable avec l'id : " + id));
     }
 
     @Override
@@ -66,7 +67,7 @@ public class ContratServiceImpl implements IContratService {
     @Override
     public void deleteContrat(Long id) {
         if (!contratRepository.existsById(id)) {
-            throw new RuntimeException("Contrat introuvable avec l'id : " + id);
+            throw new ResourceNotFoundException("Contrat introuvable avec l'id : " + id);
         }
         contratRepository.deleteById(id);
     }

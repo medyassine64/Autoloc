@@ -1,6 +1,7 @@
 package tn.esprit.yassinejouini4IET.Service.Impls;
 
 import lombok.RequiredArgsConstructor;
+import tn.esprit.yassinejouini4IET.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import tn.esprit.yassinejouini4IET.Domain.Agence;
 import tn.esprit.yassinejouini4IET.Service.IAgenceService;
@@ -12,6 +13,8 @@ import java.util.List;
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
 
+    private static final String NOT_FOUND_MSG = "Agence introuvable avec l'id : ";
+
     private final AgenceRepository agenceRepository;
 
     @Override
@@ -22,7 +25,7 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public Agence updateAgence(Long id, Agence agence) {
         Agence existing = agenceRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException(NOT_FOUND_MSG + id));
         existing.setNom(agence.getNom());
         existing.setVille(agence.getVille());
         existing.setAdresse(agence.getAdresse());
@@ -33,7 +36,7 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public Agence getAgenceById(Long id) {
         return agenceRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Agence introuvable avec l'id : " + id));
+                .orElseThrow(() -> new ResourceNotFoundException(NOT_FOUND_MSG + id));
     }
 
     @Override
@@ -49,7 +52,7 @@ public class AgenceServiceImpl implements IAgenceService {
     @Override
     public void deleteAgence(Long id) {
         if (!agenceRepository.existsById(id)) {
-            throw new RuntimeException("Agence introuvable avec l'id : " + id);
+            throw new ResourceNotFoundException(NOT_FOUND_MSG + id);
         }
         agenceRepository.deleteById(id);
     }
