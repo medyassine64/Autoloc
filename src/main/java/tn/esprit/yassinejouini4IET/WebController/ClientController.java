@@ -17,7 +17,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/clients")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*")
 
 public class ClientController {
 
