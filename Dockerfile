@@ -8,7 +8,7 @@ RUN mvn -B clean package -DskipTests
 
 # ---------- Étape 2 : image finale ----------
 FROM eclipse-temurin:17-jre-alpine
-RUN addgroup -S spring && adduser -S spring -G spring
+RUN apk upgrade --no-cache && addgroup -S spring && adduser -S spring -G spring
 WORKDIR /app
 COPY --from=build /build/target/*.jar app.jar
 USER spring
